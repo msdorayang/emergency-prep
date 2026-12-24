@@ -49,12 +49,18 @@ td input[type=text]{padding:6px}
 footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
 .tips{font-size:14px;margin:4px 0 10px;padding-left:22px}
 .tips li{margin:2px 0}
-.drawbox{min-height:340px;margin:10px 0;border:2px dashed var(--line);border-radius:6px;background-color:#fff;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
-@media print{.drawbox{min-height:260px;border-color:#999}}
-.member{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:12px 0}
-.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0;cursor:pointer}
-.docbox{margin:4px 0 8px 24px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--wash)}
+.drawbox{min-height:640px;margin:14px 0;border:2px dashed var(--line);border-radius:6px;background-color:#fff;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+@media print{.drawbox{min-height:720px;border-color:#999;break-inside:avoid}}
+.member{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:10px 0}
+.chkrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:6px 0}
+.lead{font-size:13.5px;color:var(--muted)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.docbox{margin:6px 0 2px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--wash)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}
+@media (max-width:620px){.trio{grid-template-columns:1fr}}
 .docbox[hidden]{display:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+.icon-btn:hover{color:#a1282b;border-color:var(--line);background:#fff}
 @media (max-width:620px){ .grid-head,.sign{grid-template-columns:1fr} .kv{grid-template-columns:1fr} }
 @media print{
   body{background:#fff;font-size:12pt}
@@ -178,11 +184,6 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
     <div class="kv" id="kv-escape"></div>
   </section>
 
-  <section class="block" id="sec-insurance">
-    <h2>Insurance</h2>
-    <div id="sec-ins-table"></div>
-  </section>
-
   <section class="block" id="sec-estate">
     <h2>Estate Plans</h2>
     <p class="guide">For each family member, record the documents they hold, who holds them, and where the originals are kept.</p>
@@ -200,7 +201,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
 
   <section class="block" id="sec-e">
     <h2>Information I Trust</h2>
-    <p class="guide">Look up a number yourself rather than acting on a message that asks you to call or click.</p>
+    <p class="guide"><strong>For an emergency, call 911.</strong> Look up any other number yourself rather than acting on a message that asks you to call or click.</p>
     <div class="kv" id="kv-e"></div>
     <div class="safe">Treat urgent requests for money or passwords with suspicion, even when the voice or video looks familiar.</div>
   </section>
@@ -255,9 +256,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
       guide: "Recurring charges that may need to be cancelled.",
       cols: ["Service", "Provider", "Account (last 4 digits)", "Amount", "Billing date", "How to cancel"] },
     { key: "D3", title: "Insurance (property, liability, health & dental)", rows: 2,
-      cols: ["Type", "Insurer", "Policy (last 4 digits)", "Premium", "Renewal date", "Policy kept at"] },
-    { key: "D4", title: "Recurring obligations (for example, child support or student loans)", rows: 2,
-      cols: ["Obligation", "Payee", "Reference (last 4 digits)", "Amount", "Due date", "Ends on or notes"] }
+      cols: ["Type", "Insurer", "Policy (last 4 digits)", "Premium", "Renewal date", "Policy kept at"] }
   ];
 
   var KV_D = [
@@ -270,9 +269,11 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
     ["d-who", "Who can reach these in an emergency"]
   ];
   var KV_E = [
-    ["e-emergency", "Emergency services"],
-    ["e-utility", "Utility contact"],
-    ["e-doctor", "Doctor or clinic"],
+    ["e-police", "Police department"],
+    ["e-fire", "Fire department"],
+    ["e-poison", "Poison control"],
+    ["e-hospital", "Hospital"],
+    ["e-nonemergency", "Local non-emergency number"],
     ["e-pharmacy", "Pharmacy"],
     ["e-advisor", "Financial advisor"],
     ["e-accountant", "Accountant"],
@@ -301,6 +302,16 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
       td.appendChild(input);
       tr.appendChild(td);
     });
+    var rm = document.createElement("td");
+    var rmBtn = document.createElement("button");
+    rmBtn.type = "button";
+    rmBtn.className = "icon-btn no-print";
+    rmBtn.title = "Remove row";
+    rmBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+    rmBtn.setAttribute("aria-label", t.title + ", remove row " + r);
+    rmBtn.addEventListener("click", function () { tr.remove(); });
+    rm.appendChild(rmBtn);
+    tr.appendChild(rm);
     tbody.appendChild(tr);
   }
 
@@ -324,6 +335,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
       th.textContent = c;
       hr.appendChild(th);
     });
+    hr.appendChild(document.createElement("th"));
     thead.appendChild(hr);
     table.appendChild(thead);
     var tbody = document.createElement("tbody");
@@ -409,11 +421,8 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
     cols: ["Name", "Contact information"] };
   var PETS = { key: "H6", title: "Pets", rows: 3,
     cols: ["Name", "Type", "Colour", "Registration"] };
-  var INSURANCE = { key: "H7", title: "Insurance policies", rows: 2,
-    cols: ["Type (home or vehicle)", "Insurance provider", "Policy number (last 4 digits)", "Contact information"] };
   buildTable(PICKUP, $("sec-pickup"));
   buildTable(PETS, $("sec-pet-table"));
-  buildTable(INSURANCE, $("sec-ins-table"));
   kv([["shelter-room", "The room we will go to in our home if we are asked to shelter in place"]], $("kv-shelter"));
   kv([["evac-route", "Our evacuation route"], ["evac-transport", "Transportation arranged (who and how)"]], $("kv-evac"));
   kv([["escape-meet", "Outside meeting place for our home escape plan"]], $("kv-escape"));
@@ -443,10 +452,13 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
     nameField.appendChild(nameInput);
     card.appendChild(nameField);
 
-    var lead = document.createElement("p");
-    lead.className = "guide";
+    var row = document.createElement("div");
+    row.className = "chkrow";
+    var lead = document.createElement("span");
+    lead.className = "lead";
     lead.textContent = "I have:";
-    card.appendChild(lead);
+    row.appendChild(lead);
+    card.appendChild(row);
 
     DOCS.forEach(function (d) {
       var lab = document.createElement("label");
@@ -457,18 +469,27 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
       cb.name = cb.id;
       lab.appendChild(cb);
       lab.appendChild(document.createTextNode(" " + d.label));
-      card.appendChild(lab);
+      row.appendChild(lab);
 
       var box = document.createElement("div");
       box.className = "docbox";
       box.hidden = true;
       var grid = document.createElement("div");
-      grid.className = "kv";
-      kv([
-        ["fam" + n + "-" + d.key + "-name", "Name"],
-        ["fam" + n + "-" + d.key + "-contact", "Contact Information"],
-        ["fam" + n + "-" + d.key + "-where", "Where the document is kept"]
-      ], grid);
+      grid.className = "trio";
+      [["name", "Name"], ["contact", "Contact Information"], ["where", "Where the document is kept"]].forEach(function (f) {
+        var wrap = document.createElement("div");
+        wrap.className = "field";
+        var fl = document.createElement("label");
+        fl.htmlFor = "fam" + n + "-" + d.key + "-" + f[0];
+        fl.textContent = f[1];
+        var fi = document.createElement("input");
+        fi.type = "text";
+        fi.id = fl.htmlFor;
+        fi.name = fi.id;
+        wrap.appendChild(fl);
+        wrap.appendChild(fi);
+        grid.appendChild(wrap);
+      });
       box.appendChild(grid);
       card.appendChild(box);
 
