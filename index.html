@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency Preparedness Plan</title>
+<meta name="claude:search" content="A fillable, printable emergency preparedness plan and estate inventory companion. It records household members, medical history, providers, meeting places, powers of attorney for personal care and property, assets, liabilities, death benefits, obligations such as utilities, subscriptions, insurance and recurring payments, offline access notes, trusted contacts and an annual check, and offers a print button and a saved printable copy. Other names: family emergency plan, emergency binder, estate inventory worksheet.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="base-css">
+:root{
+  --ink:#1d2528; --muted:#5a6467; --line:#c7cfd1; --paper:#ffffff; --page:#f3f5f5;
+  --accent:#0f5257; --wash:#eaf2f2;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--page);line-height:1.45;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 56px;background:var(--paper);min-height:100vh}
+h1{font-size:26px;margin:0 0 6px;font-weight:600;text-wrap:balance}
+h2{font-size:19px;margin:34px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--accent);color:var(--accent);font-weight:600;text-wrap:balance}
+h3{font-size:15px;margin:20px 0 2px;font-weight:600}
+p{margin:6px 0}
+.intro{color:var(--muted);margin:0 0 14px}
+.guide{font-size:13.5px;color:var(--muted);margin:2px 0 8px}
+.note{font-size:13px;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar .hint{flex-basis:100%;font-size:12.5px;color:var(--muted);margin:0}
+.toolbar .status{font-size:13px;color:var(--ink);margin-left:auto}
+button{font:inherit;font-size:14px;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible{outline:2px solid #e0a800;outline-offset:1px}
+button.ghost{background:#fff;color:var(--accent)}
+.grid-head{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:8px 0}
+.field{display:flex;flex-direction:column;gap:3px}
+.field label,.kv label{font-size:13px;color:var(--muted)}
+input[type=text]{font:inherit;font-size:14px;width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);min-width:0}
+.tblwrap{overflow-x:auto;margin:4px 0 8px}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th{text-align:left;font-weight:500;font-size:12px;color:var(--muted);padding:6px 6px 6px 2px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:4px 3px 4px 0;border-bottom:1px solid #e6eaeb}
+td input[type=text]{padding:6px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 16px;align-items:center}
+.kv label{line-height:1.3}
+.checks td:first-child{width:48%;font-size:14px;padding-right:12px}
+.sign{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 18px;margin-top:8px}
+.safe{background:var(--wash);border-left:4px solid var(--accent);padding:10px 12px;border-radius:4px;font-size:14px;margin:10px 0}
+.filled{display:block;padding:6px 8px;border-bottom:1px solid #8a9396;min-height:1.6em;font-size:14px}
+.block{break-inside:avoid-page}
+footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
+.tips{font-size:14px;margin:4px 0 10px;padding-left:22px}
+.tips li{margin:2px 0}
+.drawbox{min-height:340px;margin:10px 0;border:2px dashed var(--line);border-radius:6px;background-color:#fff;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+@media print{.drawbox{min-height:260px;border-color:#999}}
+.member{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:12px 0}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0;cursor:pointer}
+.docbox{margin:4px 0 8px 24px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--wash)}
+.docbox[hidden]{display:none}
+@media (max-width:620px){ .grid-head,.sign{grid-template-columns:1fr} .kv{grid-template-columns:1fr} }
+@media print{
+  body{background:#fff;font-size:12pt}
+  main{max-width:none;padding:0;min-height:0}
+  .no-print{display:none!important}
+  h2{break-after:avoid}
+  h2{margin-top:18px}
+  input[type=text]{border:none;border-bottom:1px solid #8a9396;border-radius:0;padding:4px 2px;background:none}
+  td{border-bottom:1px solid #bbb}
+  th{color:#333}
+  .safe{background:none;border-left:3px solid #000}
+  .tblwrap{overflow:visible}
+  table{min-width:0}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print" role="region" aria-label="Form actions">
+  <button type="button" id="btn-print">Print this form</button>
+  <button type="button" class="ghost" id="btn-save">Save printable copy</button>
+  <button type="button" class="ghost" id="btn-clear">Clear saved progress</button>
+  <span class="status" id="status" role="status" aria-live="polite"></span>
+  <p class="hint"><span id="autosave">Progress saves automatically in this browser on this device. Nothing is sent or stored on a server.</span> Use Save printable copy to keep a file you can print later.</p>
+</div>
+
+<main>
+  <h1>Emergency Preparedness Plan</h1>
+
+  <div class="grid-head">
+    <div class="field"><label for="date-done">Date completed</label><input type="text" id="date-done"></div>
+    <div class="field"><label for="date-review">Last reviewed</label><input type="text" id="date-review"></div>
+  </div>
+
+  <section class="block" id="sec-home">
+    <h2>Home</h2>
+    <div class="grid-head">
+      <div class="field"><label for="home-address">Home address</label><input type="text" id="home-address" name="home-address"></div>
+    </div>
+    <div id="sec-house"></div>
+  </section>
+
+  <section class="block" id="sec-medical">
+    <h2>Family Medical History</h2>
+    <p class="guide">This section holds health information. Keep it offline.</p>
+    <div id="sec-med"></div>
+  </section>
+
+  <section class="block" id="sec-providers">
+    <h2>Providers You May Need to Contact</h2>
+    <div id="sec-prov"></div>
+  </section>
+
+  <section class="block" id="sec-touch">
+    <h2>How Will You Stay in Touch?</h2>
+    <p class="guide"><strong>Out-of-area contact:</strong> someone who lives outside the area affected by the emergency. They can pass messages between family members if you are separated.</p>
+    <p class="guide"><strong>Local contact:</strong> someone who lives close to you and may be able to help during an emergency.</p>
+    <div class="kv" id="kv-touch"></div>
+  </section>
+
+  <section class="block" id="sec-meet">
+    <h2>Where Do We Meet If We Get Separated?</h2>
+    <p class="guide">Examples: a park or a neighbour's house near home, or a community centre or library away from home.</p>
+    <div class="kv" id="kv-meet"></div>
+  </section>
+
+  <section class="block" id="sec-kids">
+    <h2>Planning for Children</h2>
+    <div id="sec-children"></div>
+    <div id="sec-pickup"></div>
+  </section>
+
+  <section class="block" id="sec-pets">
+    <h2>Planning for Pets</h2>
+    <div id="sec-pet-table"></div>
+  </section>
+
+  <section class="block" id="sec-shelter">
+    <h2>What If We Need to Shelter in Place?</h2>
+    <p class="guide">Local emergency officials may tell you to shelter in place. This means you stay safe where you are, usually for only a few hours. Follow their instructions for your safety.</p>
+    <p class="guide"><strong>Remember these tips:</strong></p>
+    <ul class="tips">
+      <li>Remain calm.</li>
+      <li>Listen to officials and follow their instructions.</li>
+      <li>Stay inside with your children and pets.</li>
+      <li>Close all windows and exterior doors.</li>
+      <li>Get your emergency preparedness kit.</li>
+      <li>Go to a room with few or no windows.</li>
+    </ul>
+    <div class="kv" id="kv-shelter"></div>
+  </section>
+
+  <section class="block" id="sec-evac">
+    <h2>What If We Need to Evacuate?</h2>
+    <p class="guide">Local emergency officials issue evacuation alerts when there is a threat to public safety, such as flooding, severe weather, fires or hazardous releases. If asked to evacuate, follow their instructions immediately. Plan ahead by keeping an emergency kit ready and knowing your evacuation route. If you do not have transportation, arrange it in advance.</p>
+    <p class="guide"><strong>Remember these tips:</strong></p>
+    <ul class="tips">
+      <li>Remain calm.</li>
+      <li>Monitor radio, television or credible social media for advice and instructions.</li>
+      <li>Contact or leave a note for family members saying that you have left, where you have gone and how they can reach you.</li>
+      <li>Call your out-of-town contact so they can tell loved ones that you are safe.</li>
+      <li>If necessary, make arrangements for your pets.</li>
+      <li>Secure your home by closing and locking all windows and doors.</li>
+      <li>Keep a full tank of gas in your car if an evacuation seems likely.</li>
+      <li>Do not speed. Use only routes specified by local authorities, since shortcuts and other roads could lead to restricted, closed or dangerous routes.</li>
+    </ul>
+    <div class="kv" id="kv-evac"></div>
+  </section>
+
+  <section class="block" id="sec-escape">
+    <h2>Home Escape Plan</h2>
+    <p class="guide">Knowing what to do and where to go could save your life. Plan your evacuation routes in four steps.</p>
+    <ol class="tips">
+      <li>Draw a floor plan of your home in the grid below.</li>
+      <li>Include all possible emergency exits, such as doors and windows.</li>
+      <li>Choose a meeting place outside, such as your mailbox, a neighbour's house or a tree.</li>
+      <li>Practice this escape plan twice a year.</li>
+    </ol>
+    <div class="drawbox" role="img" aria-label="Blank grid for drawing your home floor plan"></div>
+    <div class="kv" id="kv-escape"></div>
+  </section>
+
+  <section class="block" id="sec-insurance">
+    <h2>Insurance</h2>
+    <div id="sec-ins-table"></div>
+  </section>
+
+  <section class="block" id="sec-estate">
+    <h2>Estate Plans</h2>
+    <p class="guide">For each family member, record the documents they hold, who holds them, and where the originals are kept.</p>
+    <div id="sec-family"></div>
+    <button type="button" class="ghost no-print" id="btn-family">+ Add another family member</button>
+  </section>
+
+  <div id="groups"></div>
+
+  <section class="block" id="sec-d">
+    <h2>Access and Offline Notes</h2>
+    <p class="guide">Store this section offline only. Do not enter it into any online tool. It mirrors the Inventory Notes section of your Estate Summary.</p>
+    <div class="kv" id="kv-d"></div>
+  </section>
+
+  <section class="block" id="sec-e">
+    <h2>Information I Trust</h2>
+    <p class="guide">Look up a number yourself rather than acting on a message that asks you to call or click.</p>
+    <div class="kv" id="kv-e"></div>
+    <div class="safe">Treat urgent requests for money or passwords with suspicion, even when the voice or video looks familiar.</div>
+  </section>
+
+  <section class="block" id="sec-f">
+    <h2>Annual Test</h2>
+    <p class="guide">Turn off Wi-Fi and mobile data, then check that each item works offline. Update this sheet with anything you learn.</p>
+    <div class="tblwrap">
+      <table class="checks">
+        <thead><tr><th>Check</th><th>Date tested</th><th>Result or notes</th></tr></thead>
+        <tbody id="tbody-f"></tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <footer>Based on the Canadian Centre for Cyber Security guidance, Preparing for a digital disruption (ITSAP.10.009).</footer>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Asset, liability and death-benefit tables, following the Estate Inventory categories.
+  var TABLES = [
+    { key: "A1", group: "Assets", title: "Cash & bank accounts", rows: 3,
+      guide: "Chequing, savings, and term deposits.",
+      cols: ["Institution", "Account type", "Last 4 digits", "Owner (sole / joint)", "Balance (approx.)", "Beneficiary named? (Y/N)"] },
+    { key: "A2", title: "Investments, registered & retirement accounts (including pensions)", rows: 3,
+      guide: "RRSP, TFSA, RRIF, LIRA, RESP, pension, and non-registered accounts.",
+      cols: ["Institution", "Account type", "Last 4 digits", "Owner", "Value (approx.)", "Beneficiary named? (Y/N)"] },
+    { key: "A3", title: "Real estate", rows: 2,
+      cols: ["Property address", "Ownership (sole / joint / other)", "Estimated value", "Mortgaged? (Y/N)", "Lender & last 4 digits", "Renewal date"] },
+    { key: "A4", title: "Vehicles & registrable assets", rows: 2,
+      cols: ["Description (make, model, year)", "Plate or registration ID", "Owner", "Estimated value", "Loan or lien? (Y/N)"] },
+    { key: "A5", title: "Personal & sentimental items", rows: 3,
+      cols: ["Item", "Where it is kept", "Recipient (if named in your will)", "Estimated value (optional)"] },
+    { key: "A6", title: "Business & special assets", rows: 2,
+      cols: ["Asset", "Institution or holder", "Ownership", "Estimated value", "Notes"] },
+    { key: "A7", title: "Digital assets with monetary value", rows: 2,
+      cols: ["Asset (crypto, online balance, wallet)", "Platform", "Last 4 or wallet ID reference", "Value (approx.)", "Where recovery details are kept"] },
+    { key: "B", group: "Liabilities", title: "Liabilities", rows: 3,
+      guide: "What you owe at the time of your passing.",
+      cols: ["Type (secured / unsecured)", "Lender", "Account (last 4 digits)", "Balance (approx.)", "Co-signer or joint? (Y/N)", "Payments due by"] },
+    { key: "C", group: "Death Benefits", title: "Death benefits", rows: 2,
+      guide: "Payments made on death, outside your estate.",
+      cols: ["Policy type (personal / employer)", "Insurer", "Policy (last 4 digits)", "Face amount", "Beneficiary", "Policy kept at"] },
+    { key: "D1", group: "Obligations", title: "Utilities & property management", rows: 3,
+      guide: "Ongoing services and payments for your home or property.",
+      cols: ["Provider", "Service", "Account (last 4 digits)", "Amount (approx., per month)", "Payment method", "How to transfer or cancel"] },
+    { key: "D2", title: "Subscriptions & memberships", rows: 3,
+      guide: "Recurring charges that may need to be cancelled.",
+      cols: ["Service", "Provider", "Account (last 4 digits)", "Amount", "Billing date", "How to cancel"] },
+    { key: "D3", title: "Insurance (property, liability, health & dental)", rows: 2,
+      cols: ["Type", "Insurer", "Policy (last 4 digits)", "Premium", "Renewal date", "Policy kept at"] },
+    { key: "D4", title: "Recurring obligations (for example, child support or student loans)", rows: 2,
+      cols: ["Obligation", "Payee", "Reference (last 4 digits)", "Amount", "Due date", "Ends on or notes"] }
+  ];
+
+  var KV_D = [
+    ["d-email", "Email and phone accounts (the account used to recover others)"],
+    ["d-pm", "Password manager, and where master recovery details are kept"],
+    ["d-codes", "Recovery codes kept at"],
+    ["d-passcodes", "Device passcodes kept at"],
+    ["d-cloud", "Digital storage (cloud photos, documents) and how to reach it"],
+    ["d-online", "Online accounts and profiles to close or memorialize"],
+    ["d-who", "Who can reach these in an emergency"]
+  ];
+  var KV_E = [
+    ["e-emergency", "Emergency services"],
+    ["e-utility", "Utility contact"],
+    ["e-doctor", "Doctor or clinic"],
+    ["e-pharmacy", "Pharmacy"],
+    ["e-advisor", "Financial advisor"],
+    ["e-accountant", "Accountant"],
+    ["e-safeword", "Family safe word kept at (do not write the word here)"]
+  ];
+  var CHECKS = [
+    "Offline copy of this sheet, password manager and recovery codes work",
+    "Out-of-area contact and family verification work",
+    "Backup payment method works",
+    "Backup power is charged and working"
+  ];
+
+  var counters = {};
+
+  function addRow(t, tbody) {
+    counters[t.key] = (counters[t.key] || 0) + 1;
+    var r = counters[t.key];
+    var tr = document.createElement("tr");
+    t.cols.forEach(function (col, ci) {
+      var td = document.createElement("td");
+      var input = document.createElement("input");
+      input.type = "text";
+      input.id = t.key + "-" + r + "-" + ci;
+      input.name = input.id;
+      input.setAttribute("aria-label", t.title + ", row " + r + ": " + col);
+      td.appendChild(input);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  }
+
+  function buildTable(t, container) {
+    var h3 = document.createElement("h3");
+    h3.textContent = t.title;
+    container.appendChild(h3);
+    if (t.guide) {
+      var g = document.createElement("p");
+      g.className = "guide";
+      g.textContent = t.guide;
+      container.appendChild(g);
+    }
+    var wrap = document.createElement("div");
+    wrap.className = "tblwrap";
+    var table = document.createElement("table");
+    var thead = document.createElement("thead");
+    var hr = document.createElement("tr");
+    t.cols.forEach(function (c) {
+      var th = document.createElement("th");
+      th.textContent = c;
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    container.appendChild(wrap);
+    for (var k = 0; k < t.rows; k++) addRow(t, tbody);
+    var add = document.createElement("button");
+    add.type = "button";
+    add.className = "ghost no-print";
+    add.textContent = "+ Add a row";
+    add.addEventListener("click", function () { addRow(t, tbody); });
+    container.appendChild(add);
+  }
+
+  // Build the grouped sections
+  var groups = $("groups");
+  var current = null;
+  TABLES.forEach(function (t) {
+    if (t.group) {
+      var sec = document.createElement("section");
+      sec.className = "block";
+      var h2 = document.createElement("h2");
+      h2.textContent = t.group;
+      sec.appendChild(h2);
+      if (t.group.indexOf("Assets") !== -1) {
+        var intro = document.createElement("p");
+        intro.className = "guide";
+        intro.textContent = "What you own or have built up value in.";
+        sec.appendChild(intro);
+      }
+      groups.appendChild(sec);
+      current = sec;
+    }
+    buildTable(t, current);
+  });
+
+  function kv(list, host) {
+    list.forEach(function (pair) {
+      var wrap = document.createElement("div");
+      wrap.style.display = "contents";
+      var label = document.createElement("label");
+      label.htmlFor = pair[0];
+      label.textContent = pair[1];
+      var input = document.createElement("input");
+      input.type = "text";
+      input.id = pair[0];
+      input.name = pair[0];
+      host.appendChild(label);
+      host.appendChild(input);
+    });
+  }
+  kv(KV_D, $("kv-d"));
+  kv(KV_E, $("kv-e"));
+
+  // Top-of-plan tables and fields
+  var HOUSEHOLD = { key: "H1", title: "Who lives in your household", rows: 4,
+    cols: ["Name", "Date of birth", "Contact information"] };
+  var MEDICAL = { key: "H2", title: "Family medical history", rows: 4,
+    guide: "Name, medical history, medications and allergies for each person.",
+    cols: ["Name", "Medical history", "Medications", "Allergies"] };
+  var PROVIDERS = { key: "H3", title: "Providers you may need to contact", rows: 5,
+    cols: ["Provider name", "Type of provider", "Contact information"] };
+  var CHILDREN = { key: "H4", title: "Children and their school or daycare", rows: 3,
+    guide: "If an emergency happens during the day, having a plan in place to make sure you can contact your child's school or daycare is important.",
+    cols: ["Child's name", "School or daycare name", "Address", "Contact information"] };
+  buildTable(HOUSEHOLD, $("sec-house"));
+  buildTable(MEDICAL, $("sec-med"));
+  buildTable(PROVIDERS, $("sec-prov"));
+  buildTable(CHILDREN, $("sec-children"));
+  kv([
+    ["touch-out-name", "Out-of-area contact: name"],
+    ["touch-out-info", "Out-of-area contact: contact information"],
+    ["touch-local-name", "Local contact: name"],
+    ["touch-local-info", "Local contact: contact information"]
+  ], $("kv-touch"));
+  kv([
+    ["meet-near", "Emergency meeting place near our home (for example, a park or a neighbour's house)"],
+    ["meet-away", "Emergency meeting place away from our home (for example, a community centre or library)"]
+  ], $("kv-meet"));
+
+  var PICKUP = { key: "H5", title: "Family members or friends who can pick up your children", rows: 3,
+    cols: ["Name", "Contact information"] };
+  var PETS = { key: "H6", title: "Pets", rows: 3,
+    cols: ["Name", "Type", "Colour", "Registration"] };
+  var INSURANCE = { key: "H7", title: "Insurance policies", rows: 2,
+    cols: ["Type (home or vehicle)", "Insurance provider", "Policy number (last 4 digits)", "Contact information"] };
+  buildTable(PICKUP, $("sec-pickup"));
+  buildTable(PETS, $("sec-pet-table"));
+  buildTable(INSURANCE, $("sec-ins-table"));
+  kv([["shelter-room", "The room we will go to in our home if we are asked to shelter in place"]], $("kv-shelter"));
+  kv([["evac-route", "Our evacuation route"], ["evac-transport", "Transportation arranged (who and how)"]], $("kv-evac"));
+  kv([["escape-meet", "Outside meeting place for our home escape plan"]], $("kv-escape"));
+  // Estate plans: one card per family member
+  var DOCS = [
+    { key: "will", label: "Will" },
+    { key: "pc", label: "Power of attorney for personal care" },
+    { key: "pr", label: "Power of attorney for property" }
+  ];
+  var familyCount = 0;
+  function buildMember() {
+    familyCount += 1;
+    var n = familyCount;
+    var card = document.createElement("div");
+    card.className = "member";
+
+    var nameField = document.createElement("div");
+    nameField.className = "field";
+    var nameLabel = document.createElement("label");
+    nameLabel.htmlFor = "fam" + n + "-name";
+    nameLabel.textContent = "Family member name";
+    var nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.id = "fam" + n + "-name";
+    nameInput.name = nameInput.id;
+    nameField.appendChild(nameLabel);
+    nameField.appendChild(nameInput);
+    card.appendChild(nameField);
+
+    var lead = document.createElement("p");
+    lead.className = "guide";
+    lead.textContent = "I have:";
+    card.appendChild(lead);
+
+    DOCS.forEach(function (d) {
+      var lab = document.createElement("label");
+      lab.className = "chk";
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.id = "fam" + n + "-" + d.key;
+      cb.name = cb.id;
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(" " + d.label));
+      card.appendChild(lab);
+
+      var box = document.createElement("div");
+      box.className = "docbox";
+      box.hidden = true;
+      var grid = document.createElement("div");
+      grid.className = "kv";
+      kv([
+        ["fam" + n + "-" + d.key + "-name", "Name"],
+        ["fam" + n + "-" + d.key + "-contact", "Contact Information"],
+        ["fam" + n + "-" + d.key + "-where", "Where the document is kept"]
+      ], grid);
+      box.appendChild(grid);
+      card.appendChild(box);
+
+      cb.addEventListener("change", function () { box.hidden = !cb.checked; });
+    });
+
+    $("sec-family").appendChild(card);
+  }
+  buildMember();
+  $("btn-family").addEventListener("click", buildMember);
+
+  var tbodyF = $("tbody-f");
+  CHECKS.forEach(function (label, i) {
+    var tr = document.createElement("tr");
+    var td0 = document.createElement("td");
+    td0.textContent = label;
+    tr.appendChild(td0);
+    [["date", "Date tested"], ["notes", "Result or notes"]].forEach(function (p) {
+      var td = document.createElement("td");
+      var input = document.createElement("input");
+      input.type = "text";
+      input.id = "f-" + i + "-" + p[0];
+      input.name = input.id;
+      input.setAttribute("aria-label", label + ": " + p[1]);
+      td.appendChild(input);
+      tr.appendChild(td);
+    });
+    tbodyF.appendChild(tr);
+  });
+
+  // Print: may be refused inside a preview frame, so the saved copy is the fallback.
+  $("btn-print").addEventListener("click", function () {
+    try { window.print(); } catch (e) { $("status").textContent = "Printing is blocked here. Use Save printable copy instead."; }
+  });
+
+  function buildCopy() {
+    var main = document.querySelector("main");
+    var clone = main.cloneNode(true);
+    clone.querySelectorAll(".no-print").forEach(function (n) { n.remove(); });
+    var orig = Array.prototype.slice.call(main.querySelectorAll("input"));
+    var copies = Array.prototype.slice.call(clone.querySelectorAll("input"));
+    copies.forEach(function (c, k) {
+      var s = document.createElement("span");
+      s.className = "filled";
+      s.textContent = orig[k] ? orig[k].value : "";
+      c.parentNode.replaceChild(s, c);
+    });
+    var css = $("base-css").textContent;
+    return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Emergency Preparedness Plan</title><style>" +
+      css + "</style></head><body>" + clone.outerHTML + "</body></html>";
+  }
+
+  // Progress is saved in this browser only (localStorage), never on a server.
+  var KEY = "emergency-plan-progress-v1";
+  var autosave = $("autosave");
+  var quiet = false;
+  function collect() {
+    var fields = {}, checks = {};
+    document.querySelectorAll("main input").forEach(function (el) {
+      if (el.type === "checkbox") checks[el.id] = el.checked;
+      else fields[el.id] = el.value;
+    });
+    return { family: familyCount, fields: fields, checks: checks };
+  }
+  function save() {
+    if (quiet) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(collect()));
+      autosave.textContent = "Progress saved in this browser at " + new Date().toLocaleTimeString() + ".";
+    } catch (e) {
+      autosave.textContent = "Progress cannot be saved in this browser. Save a printable copy instead.";
+    }
+  }
+  function restore() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { s = null; }
+    if (!s) return;
+    quiet = true;
+    while (familyCount < (s.family || 1)) buildMember();
+    Object.keys(s.fields || {}).forEach(function (id) {
+      var el = $(id);
+      if (el) el.value = s.fields[id];
+    });
+    Object.keys(s.checks || {}).forEach(function (id) {
+      var el = $(id);
+      if (el) { el.checked = s.checks[id]; el.dispatchEvent(new Event("change")); }
+    });
+    quiet = false;
+    autosave.textContent = "Progress restored from this browser.";
+  }
+  restore();
+  document.querySelector("main").addEventListener("input", save);
+  document.querySelector("main").addEventListener("change", save);
+
+  var clearArmed = false;
+  $("btn-clear").addEventListener("click", function () {
+    var btn = $("btn-clear");
+    if (!clearArmed) {
+      clearArmed = true;
+      btn.textContent = "Click again to clear";
+      setTimeout(function () { clearArmed = false; btn.textContent = "Clear saved progress"; }, 4000);
+      return;
+    }
+    clearArmed = false;
+    btn.textContent = "Clear saved progress";
+    quiet = true;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    document.querySelectorAll("main input").forEach(function (el) {
+      if (el.type === "checkbox") { el.checked = false; el.dispatchEvent(new Event("change")); }
+      else el.value = "";
+    });
+    quiet = false;
+    autosave.textContent = "Saved progress cleared. Extra family cards stay on this page until you reload.";
+  });
+
+  $("btn-save").addEventListener("click", async function () {
+    var status = $("status");
+    status.textContent = "Preparing copy...";
+    var dl = null;
+    try {
+      dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
+    } catch (e) { dl = null; }
+    if (!dl) {
+      // Plain web page: download the copy directly from the browser.
+      var blob = new Blob([buildCopy()], { type: "text/html" });
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "emergency-preparedness-plan.html";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      status.textContent = "Copy downloaded. Open the file and print it.";
+      return;
+    }
+    try {
+      await dl.save({ filename: "emergency-preparedness-plan.html", data: buildCopy() });
+      status.textContent = "Saved. Open the file and print it.";
+    } catch (e) {
+      var code = e && e.code;
+      status.textContent = code === "declined" ? "Save cancelled." : "Could not save the copy. Try again from a browser.";
+    }
+  });
+})();
+</script>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
