@@ -110,6 +110,12 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
     <div id="sec-med"></div>
   </section>
 
+  <section class="block" id="sec-tech-needs">
+    <h2>Household Members Who Rely on Technology</h2>
+    <p class="guide">Plan backups for anyone who depends on medical devices, refrigerated medication, accessibility technology, or home care.</p>
+    <div class="kv" id="kv-tech"></div>
+  </section>
+
   <section class="block" id="sec-providers">
     <h2>Providers You May Need to Contact</h2>
     <div id="sec-prov"></div>
@@ -197,6 +203,20 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
     <h2>Access and Offline Notes</h2>
     <p class="guide">Store this section offline only. Do not enter it into any online tool. It mirrors the Inventory Notes section of your Estate Summary.</p>
     <div class="kv" id="kv-d"></div>
+    <h3>Account security</h3>
+    <ul class="tips">
+      <li>Use unique passwords for important accounts, and keep them in a password manager.</li>
+      <li>Turn on multi-factor authentication (MFA) for email, banking, and other critical accounts.</li>
+      <li>Turn on automatic updates for computers, phones, and connected devices.</li>
+      <li>Back up important files regularly, and confirm you can restore them.</li>
+      <li>Keep security features such as MFA, encryption, and device locks on during a disruption.</li>
+    </ul>
+    <div class="kv" id="kv-security"></div>
+    <h3>Money and payments</h3>
+    <div class="kv" id="kv-money"></div>
+    <p class="guide">If a payment fails during a disruption, do not retry right away. Note the time and reference numbers, and check the status through official channels.</p>
+    <h3>Records</h3>
+    <div class="kv" id="kv-records"></div>
   </section>
 
   <section class="block" id="sec-e">
@@ -204,6 +224,11 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
     <p class="guide"><strong>For an emergency, call 911.</strong> Look up any other number yourself rather than acting on a message that asks you to call or click.</p>
     <div class="kv" id="kv-e"></div>
     <div class="safe">Treat urgent requests for money or passwords with suspicion, even when the voice or video looks familiar.</div>
+    <ul class="tips">
+      <li>Never share passwords, banking details, or MFA codes in response to an unexpected request.</li>
+      <li>Check information with trusted, official sources before you act on it or share it.</li>
+      <li>AI can make scams and false information more convincing. Be wary of unexpected messages, calls, videos, or images, especially those claiming to be from government, banks, utilities, or family.</li>
+    </ul>
   </section>
 
   <section class="block" id="sec-f">
@@ -215,6 +240,14 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
         <tbody id="tbody-f"></tbody>
       </table>
     </div>
+    <h3>After a disruption</h3>
+    <ul class="tips">
+      <li>Keep following good security habits as services come back.</li>
+      <li>Check financial accounts for unauthorized activity, and confirm important payments and transfers went through.</li>
+      <li>Change passwords if an account may have been compromised.</li>
+      <li>Report fraud or suspicious activity to your bank, local police, or the Canadian Centre for Cyber Security.</li>
+      <li>Keep watching important accounts and records for several weeks after services are restored.</li>
+    </ul>
   </section>
 
 
@@ -275,6 +308,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
     ["e-hospital", "Hospital"],
     ["e-nonemergency", "Local non-emergency number"],
     ["e-pharmacy", "Pharmacy"],
+    ["e-publichealth", "Public Health"],
     ["e-advisor", "Financial advisor"],
     ["e-accountant", "Accountant"],
     ["e-safeword", "Family safe word kept at (do not write the word here)"]
@@ -283,7 +317,10 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
     "Offline copy of this sheet, password manager and recovery codes work",
     "Out-of-area contact and family verification work",
     "Backup payment method works",
-    "Backup power is charged and working"
+    "Backup power is charged and working",
+    "Offline maps are downloaded and checked",
+    "Alternative ways to communicate have been tested",
+    "Smart-home devices can be run manually"
   ];
 
   var counters = {};
@@ -390,6 +427,10 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
   }
   kv(KV_D, $("kv-d"));
   kv(KV_E, $("kv-e"));
+  kv([["security-backup", "Encrypted offline backup kept on an external drive at"]], $("kv-security"));
+  kv([["money-backup", "Backup payment method (debit, credit)"], ["money-cash", "Cash kept at (including small bills)"], ["money-contacts", "Bank and card contact numbers kept at"], ["money-statements", "Recent statements and insurance details kept at"]], $("kv-money"));
+  kv([["records-maps", "Printed local maps kept at"], ["records-sites", "Key websites and phone numbers saved at"]], $("kv-records"));
+  kv([["tech-device", "Medical devices: backup plan"], ["tech-fridge", "Refrigerated medication: backup plan"], ["tech-access", "Accessibility technology: backup plan"], ["tech-homecare", "Home care: backup plan"]], $("kv-tech"));
 
   // Top-of-plan tables and fields
   var HOUSEHOLD = { key: "H1", title: "Who lives in your household", rows: 4,
@@ -410,7 +451,8 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
     ["touch-out-name", "Out-of-area contact: name"],
     ["touch-out-info", "Out-of-area contact: contact information"],
     ["touch-local-name", "Local contact: name"],
-    ["touch-local-info", "Local contact: contact information"]
+    ["touch-local-info", "Local contact: contact information"],
+    ["touch-checkin", "Regular check-in times during a disruption"]
   ], $("kv-touch"));
   kv([
     ["meet-near", "Emergency meeting place near our home (for example, a park or a neighbour's house)"],
@@ -424,7 +466,8 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
   buildTable(PICKUP, $("sec-pickup"));
   buildTable(PETS, $("sec-pet-table"));
   kv([["shelter-room", "The room we will go to in our home if we are asked to shelter in place"]], $("kv-shelter"));
-  kv([["evac-route", "Our evacuation route"], ["evac-transport", "Transportation arranged (who and how)"]], $("kv-evac"));
+  kv([["evac-route", "Our evacuation route"], ["evac-transport", "Transportation arranged (who and how)"],
+    ["evac-kit", "Emergency kit kept at (supplies for at least 72 hours)"]], $("kv-evac"));
   kv([["escape-meet", "Outside meeting place for our home escape plan"]], $("kv-escape"));
   // Estate plans: one card per family member
   var DOCS = [
