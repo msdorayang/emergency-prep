@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emergency Preparedness Plan</title>
-<meta name="claude:search" content="A fillable, printable emergency preparedness plan and estate inventory companion. It records household members, medical history, providers, meeting places, powers of attorney for personal care and property, assets, liabilities, death benefits, obligations such as utilities, subscriptions, insurance and recurring payments, offline access notes, trusted contacts and an annual check, and offers a print button and a saved printable copy. Other names: family emergency plan, emergency binder, estate inventory worksheet.">
+<meta name="claude:search" content="A fillable, printable emergency preparedness plan and estate inventory companion. It records household members, medical history, providers, meeting places, powers of attorney for personal care and property, assets, debts and obligations such as utilities, subscriptions, insurance and recurring payments, offline access notes, trusted contacts and an annual check, and offers a print button and a saved printable copy. Other names: family emergency plan, emergency binder, estate inventory worksheet.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style id="base-css">
@@ -192,7 +192,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
 
   <section class="block" id="sec-estate">
     <h2>Estate Plans</h2>
-    <p class="guide">For each family member, record the documents they hold, who is named in them, and where the originals are kept.</p>
+    <p class="guide">For each family member, record the documents they hold, who holds them, and where the originals are kept.</p>
     <div id="sec-family"></div>
     <button type="button" class="ghost no-print" id="btn-family">+ Add another family member</button>
   </section>
@@ -258,7 +258,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
 (function () {
   var $ = function (id) { return document.getElementById(id); };
 
-  // Asset, liability and death-benefit tables, following the Estate Inventory categories.
+  // Asset, debt and obligation tables, following the Estate Inventory categories.
   var TABLES = [
     { key: "A1", group: "Assets", title: "Cash & bank accounts", rows: 3,
       guide: "Chequing, savings, and term deposits.",
@@ -270,19 +270,12 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted)}
       cols: ["Property address", "Ownership (sole / joint / other)", "Estimated value", "Mortgaged? (Y/N)", "Lender & last 4 digits", "Renewal date"] },
     { key: "A4", title: "Vehicles & registrable assets", rows: 2,
       cols: ["Description (make, model, year)", "Plate or registration ID", "Owner", "Estimated value", "Loan or lien? (Y/N)"] },
-    { key: "A5", title: "Personal & sentimental items", rows: 3,
-      cols: ["Item", "Where it is kept", "Recipient (if named in your will)", "Estimated value (optional)"] },
-    { key: "A6", title: "Business & special assets", rows: 2,
-      cols: ["Asset", "Institution or holder", "Ownership", "Estimated value", "Notes"] },
     { key: "A7", title: "Digital assets with monetary value", rows: 2,
       cols: ["Asset (crypto, online balance, wallet)", "Platform", "Last 4 or wallet ID reference", "Value (approx.)", "Where recovery details are kept"] },
-    { key: "B", group: "Liabilities", title: "Liabilities", rows: 3,
-      guide: "What you owe at the time of your passing.",
+    { key: "B", group: "Obligations", title: "Debts & loans", rows: 3,
+      guide: "What you owe now, and when each payment is due.",
       cols: ["Type (secured / unsecured)", "Lender", "Account (last 4 digits)", "Balance (approx.)", "Co-signer or joint? (Y/N)", "Payments due by"] },
-    { key: "C", group: "Death Benefits", title: "Death benefits", rows: 2,
-      guide: "Payments made on death, outside your estate.",
-      cols: ["Policy type (personal / employer)", "Insurer", "Policy (last 4 digits)", "Face amount", "Beneficiary", "Policy kept at"] },
-    { key: "D1", group: "Obligations", title: "Utilities & property management", rows: 3,
+    { key: "D1", title: "Utilities & property management", rows: 3,
       guide: "Ongoing services and payments for your home or property.",
       cols: ["Provider", "Service", "Account (last 4 digits)", "Amount (approx., per month)", "Payment method", "How to transfer or cancel"] },
     { key: "D2", title: "Subscriptions & memberships", rows: 3,
